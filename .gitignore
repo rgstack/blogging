@@ -12,13 +12,23 @@ resources/
 *.swp
 *~
 
-# Environment
+# Secrets (defense in depth)
 .env
-.env.local
+.env.*
+*.key
+*.pem
+*credentials*
+*secret*
 
 # Hugo modules
 _vendor/
 
+# Build caches
+.cache/
+.sass-cache/
+node_modules/
+
 # Deploy
 .netlify/
 .vercel/
+/docs
