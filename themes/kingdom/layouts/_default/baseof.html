@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}" data-theme="dark">
+<head>
+  {{ partial "head.html" . }}
+  <script>
+    // Apply saved theme before paint to avoid flash
+    (function() {
+      var saved = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Checkbox toggle for sidebar (no JS) -->
+  <input type="checkbox" id="sidebar-toggle" aria-hidden="true">
+
+  <!-- Hamburger button (label for checkbox) -->
+  <label class="hamburger" for="sidebar-toggle" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+
+  <!-- Sidebar -->
+  {{ partial "sidebar.html" . }}
+
+  <!-- Overlay (click to close) -->
+  <label class="sidebar-overlay" for="sidebar-toggle"></label>
+
+  <!-- Main site wrapper -->
+  <div class="site-wrapper">
+    <main class="container">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+  </div>
+
+  <script>
+    // Three-mode theme toggle: dark → light → system → dark
+    var MODES = ['dark', 'light', 'system'];
+    var ICONS = { dark: '🌙', light: '🌞', system: '💻' };
+    var LABELS = { dark: 'dark', light: 'light', system: 'system' };
+
+    function getTheme() {
+      return localStorage.getItem('theme') || 'dark';
+    }
+
+    function setTheme(mode) {
+      localStorage.setItem('theme', mode);
+      document.documentElement.setAttribute('data-theme', mode);
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        btn.querySelector('.theme-toggle-icon').textContent = ICONS[mode];
+        btn.querySelector('.theme-toggle-label').textContent = LABELS[mode];
+      }
+    }
+
+    function cycleTheme() {
+      var current = getTheme();
+      var idx = MODES.indexOf(current);
+      var next = MODES[(idx + 1) % MODES.length];
+      setTheme(next);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('theme-toggle-btn');
+      if (btn) {
+        var current = getTheme();
+        btn.querySelector('.theme-toggle-icon').textContent = ICONS[current];
+        btn.querySelector('.theme-toggle-label').textContent = LABELS[current];
+        btn.addEventListener('click', cycleTheme);
+      }
+    });
+  </script>
+
+</body>
+</html>

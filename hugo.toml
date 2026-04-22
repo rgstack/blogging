@@ -1,0 +1,14 @@
+baseURL = "https://rajangupta.ai/"
+languageCode = "en-us"
+title = "the 3am nerd"
+theme = "kingdom"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[params]
+  tagline = "it × ai × life"
+  description = "no guru · all skill"
+  author = "rajan gupta"

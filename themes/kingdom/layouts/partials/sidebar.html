@@ -1,0 +1,30 @@
+<nav class="sidebar" aria-label="Site navigation">
+  <div class="sidebar-brand">
+    <a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
+    {{ with .Site.Params.tagline }}
+    <p class="sidebar-tagline">{{ . }}</p>
+    {{ end }}
+    {{ with .Site.Params.description }}
+    <p class="sidebar-description">{{ . }}</p>
+    {{ end }}
+  </div>
+
+  <div class="sidebar-nav">
+    <a class="sidebar-nav-item{{ if .IsHome }} active{{ end }}" href="{{ .Site.BaseURL }}">home</a>
+    <a class="sidebar-nav-item" href="{{ .Site.BaseURL }}posts/">posts</a>
+    <a class="sidebar-nav-item{{ if eq .RelPermalink "/about/" }} active{{ end }}" href="{{ .Site.BaseURL }}about/">about</a>
+  </div>
+
+  <div class="sidebar-social">
+    <a href="https://linkedin.com/in/rajangup" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://github.com/rgstack" target="_blank" rel="noopener">github</a>
+    <a href="mailto:rajan@rajangupta.ai">email</a>
+  </div>
+
+  <div class="theme-toggle">
+    <button class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle theme">
+      <span class="theme-toggle-icon">🌙</span>
+      <span class="theme-toggle-label">Dark</span>
+    </button>
+  </div>
+</nav>
